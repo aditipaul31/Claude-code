@@ -1,0 +1,73 @@
+<div class="home">
+  <!-- Welcome Banner -->
+  <div class="home__banner">
+    <div class="home__banner-text">
+      <h1 class="home__title">{{ greeting }}, {{ user?.name }}! 👋</h1>
+      <p class="home__subtitle">Here's what's happening with your account today.</p>
+    </div>
+    <div class="home__banner-avatar">{{ user?.name?.[0]?.toUpperCase() }}</div>
+  </div>
+
+  <!-- Stats Grid -->
+  <div class="home__stats">
+    <div class="home__stat-card" *ngFor="let stat of stats">
+      <div class="home__stat-icon" [style.background]="stat.color + '18'">
+        <span class="material-icons" [style.color]="stat.color">{{ stat.icon }}</span>
+      </div>
+      <div class="home__stat-info">
+        <p class="home__stat-label">{{ stat.label }}</p>
+        <h3 class="home__stat-value">{{ stat.value }}</h3>
+      </div>
+    </div>
+  </div>
+
+  <!-- Content Grid -->
+  <div class="home__grid">
+    <!-- Recent Activity -->
+    <div class="home__card">
+      <div class="home__card-header">
+        <h2 class="home__card-title">Recent Activity</h2>
+        <span class="home__badge">Live</span>
+      </div>
+      <ul class="home__activity-list">
+        <li class="home__activity-item" *ngFor="let item of recentActivity">
+          <div class="home__activity-icon">
+            <span class="material-icons">{{ item.icon }}</span>
+          </div>
+          <div class="home__activity-info">
+            <p class="home__activity-action">{{ item.action }}</p>
+            <span class="home__activity-time">{{ item.time }}</span>
+          </div>
+        </li>
+      </ul>
+    </div>
+
+    <!-- Account Info -->
+    <div class="home__card">
+      <div class="home__card-header">
+        <h2 class="home__card-title">Account Info</h2>
+      </div>
+      <div class="home__profile">
+        <div class="home__profile-avatar">{{ user?.name?.[0]?.toUpperCase() }}</div>
+        <div class="home__profile-details">
+          <div class="home__profile-row">
+            <span class="home__profile-key">Name</span>
+            <span class="home__profile-value">{{ user?.name }}</span>
+          </div>
+          <div class="home__profile-row">
+            <span class="home__profile-key">Email</span>
+            <span class="home__profile-value">{{ user?.email }}</span>
+          </div>
+          <div class="home__profile-row">
+            <span class="home__profile-key">User ID</span>
+            <span class="home__profile-value home__profile-value--mono">{{ user?.id }}</span>
+          </div>
+          <div class="home__profile-row">
+            <span class="home__profile-key">Status</span>
+            <span class="home__status-badge">Active</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

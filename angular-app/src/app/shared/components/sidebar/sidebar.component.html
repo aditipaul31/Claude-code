@@ -1,0 +1,41 @@
+<aside class="sidebar" [class.sidebar--closed]="!isOpen">
+  <div class="sidebar__header">
+    <div class="sidebar__logo">
+      <svg width="32" height="32" viewBox="0 0 28 28" fill="none">
+        <circle cx="14" cy="14" r="14" fill="#6c63ff"/>
+        <path d="M8 14l4 4 8-8" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <span class="sidebar__logo-text">AngularApp</span>
+    </div>
+  </div>
+
+  <nav class="sidebar__nav">
+    <ul class="sidebar__list">
+      <li class="sidebar__item" *ngFor="let item of navItems">
+        <a
+          class="sidebar__link"
+          [routerLink]="item.route"
+          routerLinkActive="sidebar__link--active"
+          [routerLinkActiveOptions]="{ exact: item.route === '/home' }"
+        >
+          <span class="sidebar__icon material-icons">{{ item.icon }}</span>
+          <span class="sidebar__label">{{ item.label }}</span>
+        </a>
+      </li>
+    </ul>
+  </nav>
+
+  <div class="sidebar__footer">
+    <div class="sidebar__user" *ngIf="authService.currentUser">
+      <div class="sidebar__avatar">{{ authService.currentUser.name[0].toUpperCase() }}</div>
+      <div class="sidebar__user-info">
+        <p class="sidebar__user-name">{{ authService.currentUser.name }}</p>
+        <p class="sidebar__user-email">{{ authService.currentUser.email }}</p>
+      </div>
+    </div>
+    <button class="sidebar__logout" (click)="logout()">
+      <span class="material-icons">logout</span>
+      <span class="sidebar__label">Logout</span>
+    </button>
+  </div>
+</aside>
