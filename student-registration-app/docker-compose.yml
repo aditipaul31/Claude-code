@@ -1,0 +1,33 @@
+version: "3.8"
+
+# Convenience stack for the database layer.
+# Starts PostgreSQL + pgAdmin so you don't have to install them locally.
+# Run:  docker compose up -d
+services:
+  postgres:
+    image: postgres:16
+    container_name: student_postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: student_db
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+  pgadmin:
+    image: dpage/pgadmin4:latest
+    container_name: student_pgadmin
+    restart: unless-stopped
+    environment:
+      PGADMIN_DEFAULT_EMAIL: admin@school.com
+      PGADMIN_DEFAULT_PASSWORD: admin
+    ports:
+      - "5050:80"
+    depends_on:
+      - postgres
+
+volumes:
+  postgres_data:

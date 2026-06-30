@@ -1,0 +1,21 @@
+.footer {
+  height: 48px;
+  border-top: 1px solid var(--color-border);
+  background: var(--color-surface);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 1.25rem;
+  font-size: 0.8rem;
+  color: var(--color-text-muted);
+}
+
+.footer__muted {
+  opacity: 0.8;
+}
+
+@media (max-width: 560px) {
+  .footer__muted {
+    display: none;
+  }
+}
